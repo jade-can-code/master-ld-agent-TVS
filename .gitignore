@@ -1,0 +1,15 @@
+exports/
+media/
+secrets/
+.env
+.env.*
+*.cookie
+cookies*
+cookies.txt
+sessions/
+session*.json
+*.mp4
+*.mov
+*.key
+__pycache__/
+briefings/*.mp3.tmp

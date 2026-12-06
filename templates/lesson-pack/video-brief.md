@@ -1,0 +1,12 @@
+# Video brief: {{STAGE}}-{{LESSON_ID}}
+- Length target: {{minutes, max per brief}} | Speaker: {{owner / avatar / voice}}
+- Result in one sentence: {{}}
+- Hook (first 20 seconds): {{}}
+- Three points, one example each: 1) {{}} 2) {{}} 3) {{}}
+- Show it (screen or worked example): {{}}
+- Learner action and where the worksheet is: {{}}
+- Next lesson line: {{}}
+- On-screen text (max 6 words each): {{}}
+- Images and licence ids: {{}}
+- Captions: required, checked by a person.
+- File name: {{STAGE}}-{{LESSON_ID}}-{{slug}}-v1.mp4 (stored in media/, not Git)

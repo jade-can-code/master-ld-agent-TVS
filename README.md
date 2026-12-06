@@ -1,0 +1,56 @@
+# Master L&D Agent (skeleton)
+
+A reusable, content-free template for an AI agent system that builds learning courses. It interviews the owner, audits existing assets, writes a brief and blueprint, drafts one stage at a time, tests with simulated learners, builds hidden pages on the owner's platform, and publishes only when the owner says so. It works in Claude Code and in ChatGPT (Projects and Codex). It contains no course content, credentials or learner data. Fill `{{COURSE_NAME}}`, `{{AUDIENCE}}`, `{{COUNTRY}}`, `{{PLATFORM}}`, `{{READING_LEVEL}}` through the onboarding interview.
+
+## What is in the box
+`AGENTS.md` (rules, the single source of truth) | `CLAUDE.md` | `roles/` (7 roles) | `.claude/agents/` | `chatgpt/` | `onboarding/` | `templates/` | `rubrics/` | `adapters/platforms/` | `tools/` | `docs/build-outline.md` (the 12-phase plan) | `project/` | `briefings/` (example script and mp3)
+
+## 10-minute setup
+
+### A. Claude Code
+1. Copy this folder to a new location (for example `my-course-agent`). Keep the course itself in a separate private repo (see `project/README.md`).
+2. Install Python 3 and run `python -m pip install --user edge-tts` (for audio briefings).
+3. Open the folder in Claude Code. It reads `CLAUDE.md`, which imports `AGENTS.md`.
+4. For web platforms, install Claude in Chrome and sign in to your platform yourself.
+5. Say: "Start onboarding." The orchestrator begins the interview in `onboarding/intake-questions.md`.
+6. Optional: copy `tools/briefing.config.example.json` to `tools/briefing.config.json` and pick a voice.
+
+### B. ChatGPT
+Projects:
+1. Create a new Project. Paste `chatgpt/project-instructions.md` into its Instructions.
+2. Upload the files listed in `chatgpt/knowledge-pack/README.md`.
+3. Start a chat: "Start onboarding." Save the files it returns into your own project folder and re-upload updated registers after each session.
+4. For QA, open a NEW chat in the Project and say "ROLE: qa".
+
+Codex:
+1. Open the repo in Codex. It reads `AGENTS.md` automatically.
+2. Start each task with "Act as the <role>. Read roles/<role>.md first." See `chatgpt/codex-notes.md`.
+
+## How the pipeline works
+Twelve phases, detailed in `docs/build-outline.md`: onboarding, asset audit, brief, blueprint, platform build plan and preview, piece-by-piece stage drafting, learner-bot loop, video production, hidden build, owner check, publish and replace old content, real pilot. Approval gates: brief, blueprint, build plan, each stage, each publish. Only one stage at a time moves through draft, QA, approval, hidden build and publish. QA gets at most 3 fix cycles per failed check, then asks the owner. After each milestone the briefer writes a short spoken script (`templates/owner-briefing.md`) and can make an mp3.
+
+## Audio briefings
+```
+python -m pip install --user edge-tts
+python tools/briefing.py briefings/example-briefing-01.md
+```
+Voice: `--voice`, or env var `BRIEFING_VOICE`, or `tools/briefing.config.json`. Voices are listed at the top of `tools/briefing.py`. Privacy: the text is sent to Microsoft's speech service. Never include private data. If edge-tts cannot run (no internet, pip blocked), the script exits with a message. Deliver the text script instead, and read it with ChatGPT voice mode or any text-to-speech reader. `briefings/example-briefing-01.mp3` is a sample made from the fictional example.
+
+## Reading level
+`python -I tools/readability.py <files> --limit 6 --glossary project/plain-words.md`. The glossary path can also be set with `READABILITY_GLOSSARY`.
+
+## Honest limits
+- QA independence: in Claude Code, QA is a separate subagent. In a single ChatGPT chat, the same model drafts and reviews, so independence is weak. Use a new chat per role, ideally a different session for QA, and have a human skim QA results.
+- ChatGPT Projects cannot write to your disk or run local scripts. You save the returned files yourself and run `tools/` on your computer.
+- Desktop apps (for example Storyline 360) need Claude computer use on your PC, or a file-import route. ChatGPT's cloud browser cannot drive them.
+- Platform automation is fragile (drag and drop, changing menus). The adapters use template pages and a hidden test page to reduce risk. The Rise 360 and Storyline 360 adapters are outlines marked VERIFY.
+- Simulated learners find confusion. They never prove the course works.
+- The ChatGPT adapter needs a real test run by the owner before it is called supported.
+- The agent cannot run in the background after the session stops.
+- This is not legal, tax or financial advice. Content in regulated areas needs a human expert reviewer.
+
+## Licence
+`LICENSE` is a placeholder: owner to choose. Do not publish before choosing.
+
+## Safety summary
+Read-only until the plan is approved. Then hidden or draft only. Never delete. Publish only on your word. No credentials in the repo. You sign in yourself.
