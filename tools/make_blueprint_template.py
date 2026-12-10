@@ -96,15 +96,11 @@ LEAN = {"Unit", "Subsection / Unit title", "Short description of content", "Inte
 
 
 def fold_detail(ws):
-    """Group and hide each run of non-lean columns so the sheet opens lean."""
-    run = []
-    for name, _ in MOD_COLS + [("_end", 0)]:
-        if name != "_end" and name not in LEAN:
-            run.append(COL[name])
-            continue
-        if run:
-            ws.column_dimensions.group(letter(run[0]), letter(run[-1]), hidden=True, outline_level=1)
-            run = []
+    """Fold every non-lean column (outline level 1, hidden) so the sheet opens lean; widths are kept."""
+    for name, w in MOD_COLS:
+        if name not in LEAN:
+            d = ws.column_dimensions[letter(COL[name])]
+            d.width, d.outline_level, d.hidden = w, 1, True
     ws.sheet_properties.outlinePr.summaryRight = False
 
 
