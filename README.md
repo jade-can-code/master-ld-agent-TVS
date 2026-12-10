@@ -1,5 +1,7 @@
 # Master L&D Agent (skeleton)
 
+> **Status: beta (December 2026).** Tested: the tools run from a fresh copy, Mags starts the interview on "hi", install commands are verified, and the Excel blueprint builds. Not yet proven: the automatic start-up hook in a live session, the ChatGPT setup, and building on platforms other than Simvoly (the Rise and Storyline guides are outlines with steps marked VERIFY; Mags' first-run checks test them on your platform). No pilot results yet. Please report problems on the Issues tab.
+
 A reusable, content-free template for an AI agent system that builds learning courses. It interviews the owner, audits existing assets, writes a brief and blueprint, drafts one stage at a time, tests with simulated learners, builds hidden pages on the owner's platform, and publishes only when the owner says so. It works in Claude Code and in ChatGPT (Projects and Codex). It contains no course content, credentials or learner data. Fill `{{COURSE_NAME}}`, `{{AUDIENCE}}`, `{{COUNTRY}}`, `{{PLATFORM}}`, `{{READING_LEVEL}}` through the onboarding interview.
 
 ## Start here
