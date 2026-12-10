@@ -35,6 +35,7 @@ After A1, run the auditor with `asset-audit-checklist.md`. Do not ask the owner 
 | I3 | Any imagery rules: people, faces, places, things to avoid? | imagery.rules | Real, diverse, respectful, with alt text |
 
 ## Tier 4: platform and tools
+Note: P1 (platform) is always asked **second**, straight after the goal, whatever its tier here (see `onboarding/grill-intake.md`).
 | ID | Question | Brief field | Default |
 |---|---|---|---|
 | P1 | Where will the course live (Simvoly, Rise 360, Storyline 360, other)? New build or replacing old content? | platform.name | Ask |

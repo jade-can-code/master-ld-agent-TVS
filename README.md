@@ -35,9 +35,9 @@ In short: `AGENTS.md` (rules, the single source of truth) | `CLAUDE.md` | `roles
 
 ### A. Claude Code
 1. Copy this folder to a new location (for example `my-course-agent`). Keep the course itself in a separate private repo (see `project/README.md`).
-2. Install Python 3 and run `python -m pip install --user edge-tts` (for audio briefings).
+2. Optional (for audio briefings): install Python 3 and run `python -m pip install --user edge-tts`. Skip it and Mags gives briefings as text; Mags can also walk you through it later.
 3. Open the folder in Claude Code. It reads `CLAUDE.md`, which imports `AGENTS.md`.
-4. For web platforms, install Claude in Chrome and sign in to your platform yourself.
+4. Only when Mags is ready to build on a web platform: install Claude in Chrome and sign in to your platform yourself. Mags tells you when.
 5. Say hi (or type `/start`). Mags interviews you one question at a time, each with a recommended answer, reads your files instead of asking, and ends with a "Definition of good" checklist that QA uses (`onboarding/grill-intake.md`).
 6. Optional: copy `tools/briefing.config.example.json` to `tools/briefing.config.json` and pick a voice.
 
@@ -77,9 +77,6 @@ Voice: `--voice`, or env var `BRIEFING_VOICE`, or `tools/briefing.config.json`. 
 - The ChatGPT adapter needs a real test run by the owner before it is called supported.
 - The agent cannot run in the background after the session stops.
 - This is not legal, tax or financial advice. Content in regulated areas needs a human expert reviewer.
-
-## Licence
-`LICENSE` is a placeholder: owner to choose. Do not publish before choosing.
 
 ## Safety summary
 Read-only until the plan is approved. Then hidden or draft only. Never delete. Publish only on your word. No credentials in the repo. You sign in yourself.

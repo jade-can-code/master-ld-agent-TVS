@@ -16,13 +16,13 @@ Mags (the orchestrator) runs this interview. It replaces loose chatting. `intake
 
 ## Order (the decision tree)
 1. Goal: what is being built, and why now.
-2. Learner: who they are, their starting point, devices, language, reading level, and time per day.
-3. Graduate outcome: what a learner can **do** or **has** at the end. This is evidence, not a feeling.
-4. Proof of success: what result in a real pilot would make the owner call this a win.
-5. Existing assets: point to them. Mags audits them and does not ask the owner to describe them.
-6. Brand voice: 3 samples, tone words, banned words.
-7. Imagery: AI-generated, free stock, own photos, or a mix.
-8. Platform: which one, how the owner signs in, whether there is a test learner account, and what must not be touched.
+2. Platform: which one (asked second, because it shapes the blueprint and build), how the owner signs in, whether there is a test learner account, and what must not be touched.
+3. Learner: who they are, their starting point, devices, language, reading level, and time per day.
+4. Graduate outcome: what a learner can **do** or **has** at the end. This is evidence, not a feeling.
+5. Proof of success: what result in a real pilot would make the owner call this a win.
+6. Existing assets: point to them. Mags audits them and does not ask the owner to describe them.
+7. Brand voice: 3 samples, tone words, banned words.
+8. Imagery: AI-generated, free stock, own photos, or a mix.
 9. Delivery: video, live calls, community, certificates, gamification.
 10. Owner's capacity and briefings: how much time per week, voice briefings yes or no, approval style.
 11. Hard limits: legal, safety, age, privacy, budget, deadlines.

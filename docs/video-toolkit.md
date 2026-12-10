@@ -17,7 +17,7 @@ Free tools first. Pay only for an upgrade the owner chooses.
   npx hyperframes preview     # live preview in a browser
   npx hyperframes render      # output an MP4
   ```
-  `npx hyperframes doctor` checks the setup (VERIFY: reported by a secondary source; confirm in the docs).
+  `npx hyperframes doctor` checks the setup (verified 2026-12-10 against the package README).
 - **Claude Code users** can install HyperFrames agent skills: `npx hyperframes skills update` or `npx skills add heygen-com/hyperframes` (choose Core Skills), or the HyperFrames plugin for Claude Code. Source: https://hyperframes.heygen.com/quickstart . Restart the agent after installing.
 - **Motion:** GSAP, Lottie and plain CSS animations, all of which can sit inside a HyperFrames page.
 
@@ -30,9 +30,9 @@ Free tools first. Pay only for an upgrade the owner chooses.
 |---|---|---|---|
 | Python 3 | `winget install -e --id Python.Python.3.12` | `brew install python` | `python --version` |
 | edge-tts | `python -m pip install --user edge-tts` | `python3 -m pip install --user edge-tts` | `edge-tts --version` |
-| Node.js 22+ | `winget install -e --id OpenJS.NodeJS.LTS` (VERIFY the id with `winget search nodejs`; confirm LTS is 22 or later) | `brew install node` (VERIFY version is 22+) | `node -v` |
+| Node.js 22.19+ | `winget install -e --id OpenJS.NodeJS.LTS` (verified 2026-12-10; LTS was v26) | `brew install node` (check `node -v` shows 22.19 or later) | `node -v` |
 | FFmpeg | `winget install -e --id Gyan.FFmpeg` | `brew install ffmpeg` | `ffmpeg -version` |
-| HyperFrames CLI | none; runs through `npx` (needs Node) | same | `npx hyperframes --help` (VERIFY) |
+| HyperFrames CLI | none; runs through `npx` (needs Node) | same | `npx hyperframes --help` (package verified 2026-12-10: needs Node 22.19+) |
 Open a new terminal after installing so the PATH updates. Homebrew itself: https://brew.sh .
 
 ## Recipe: from video-brief.md to a video
