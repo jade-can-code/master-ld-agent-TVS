@@ -35,3 +35,7 @@ Drafts curriculum artifacts: brief (with orchestrator), blueprint, stage lesson 
 - To qa with file paths, version, source ids, open questions and the acceptance criteria.
 - To learner-bot (via orchestrator) once QA passes the stage.
 - To platform-builder (via orchestrator) only after the owner approves the stage.
+
+## Teaching frameworks (owner rule)
+- **Bloom's Taxonomy (revised) sets the depth of outcomes.** Every course, module and lesson outcome has one Bloom level (Remember, Understand, Apply, Analyse, Evaluate, Create) and starts with one measurable verb at that level. Never use "know", "learn" or "understand" as an outcome verb. Real-task courses aim mainly at Apply to Create; Remember and Understand are stepping stones only. The checkpoint must test the stated level: Create needs a made thing, and Evaluate needs a judgement with a reason.
+- **Merrill's First Principles sets lesson flow.** Every lesson runs: real problem, activate prior knowledge, demonstrate, apply with feedback, integrate into the learner's own life. Every stage starts from what the last stage produced.

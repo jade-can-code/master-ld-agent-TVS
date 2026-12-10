@@ -17,3 +17,11 @@ Score each PASS / FAIL / UNVERIFIED with evidence.
 15. No famous names, book titles or copied wording unless approved.
 Severity: BLOCKER (cannot be used), MAJOR (learner likely stuck or misled), MINOR (polish).
 Verdict: PASS only with no BLOCKER or MAJOR open and no UNVERIFIED on items 6 and 10.
+
+## Frameworks
+| Check | Pass when |
+|---|---|
+| Bloom level | One level and one measurable verb; not "know", "learn" or "understand" |
+| Checkpoint matches Bloom | The checkpoint asks for evidence at that level |
+| Merrill flow | Problem, activate, demonstrate, apply with feedback, integrate are all present |
+| Links | Opens from the last lesson or stage; ends with what comes next |

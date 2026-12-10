@@ -41,6 +41,14 @@ MERRILL = [
     ("Integration", "Learners take it into their own life: reflect, discuss, share or present."),
     ("N/A", "Not an instructional item (for example admin or navigation)."),
 ]
+BLOOM = [
+    ("Remember", "Recall facts or terms. Verbs: list, name, recall. Stepping stone only."),
+    ("Understand", "Explain ideas in own words. Verbs: explain, describe, summarise. Stepping stone only."),
+    ("Apply", "Use a method in a real situation. Verbs: use, carry out, complete, book."),
+    ("Analyse", "Break down and compare. Verbs: compare, sort, find the cause, read results."),
+    ("Evaluate", "Judge with a reason. Verbs: choose, decide, check, justify, score."),
+    ("Create", "Make something new. Verbs: build, write, design, plan, produce."),
+]
 MODALITIES = [
     "Text page", "Original Video", "Existing Video", "Audio", "Infographic",
     "Accordion / Tabs", "Slides / Carousel", "Dropdown self-check", "Flip cards",
@@ -77,7 +85,7 @@ MOD_COLS = [
     ("Suggested instructional modality", 22),
     ("Interaction (element, job, where)", 34), ("Graded?", 8), ("New media Y/N", 8),
     ("Learner effort (mins)", 9), ("Media duration (mins)", 9), ("Type of activity", 22),
-    ("Module outcome", 10), ("Merrill's principle", 18), ("Authoring documents", 22),
+    ("Module outcome", 10), ("Bloom level", 12), ("Merrill's principle", 18), ("Authoring documents", 22),
     ("Additional resources", 22), ("Status", 18), ("Who's responsible", 14), ("Due date", 11),
     ("Platform build (what goes where)", 34), ("Your decision", 12), ("Your notes", 34),
 ]
@@ -131,6 +139,8 @@ def build(modules, platform, out):
 
     ranges["type"] = block("Type of activity", ACTIVITY_TYPES,
                            "Used to see how learning time splits between content, practice, assessment and live.")
+    ranges["bloom"] = block("Bloom's Taxonomy (revised): depth of each outcome", BLOOM,
+                            "Every outcome and lesson gets one Bloom level, starting with a measurable verb. The checkpoint must test that level.")
     ranges["merrill"] = block("Merrill's First Principles of Instruction", MERRILL,
                               "M. David Merrill's First Principles. Tag each item with the main principle it serves.")
     mods = MODALITIES + PLATFORM_MODALITIES.get(platform, [])
@@ -158,6 +168,7 @@ def build(modules, platform, out):
         ("", None),
         ("Good practice", SEC),
         ("One practical outcome per lesson. Small pages. Mix content with practice. Keep media short. Every item links to a module outcome.", None),
+        ("Frameworks: Bloom's Taxonomy sets the depth of every outcome and lesson (one level, one measurable verb; the checkpoint tests that level). Merrill's First Principles sets how each lesson teaches: problem, activate, demonstrate, apply, integrate.", None),
         ("Interaction: 1-2 light interactions per lesson (accordion, tabs, flip cards, hotspot image, drag-and-drop sort, scenario, quiz, progress/badges), each with a job tied to the lesson outcome. At most one new type per lesson. Phone-friendly, with a plain-text fallback.", None),
     ]
     for i, (t, f) in enumerate(lines, start=2):
@@ -189,8 +200,10 @@ def build(modules, platform, out):
     o.cell(row, 2, "Course outcomes").font = SEC
     o.cell(row + 1, 2, "Broad statements of what learners can do after the course. Good outcomes: name the main themes, connect to real-life goals or jobs, and are reached across more than one module.").font = NOTE
     row += 1
+    o.cell(row, 4, "Bloom level").font = Font(bold=True)
     for i in range(1, 6):
         o.cell(row + i, 2, f"CO{i}").font = Font(bold=True)
+    dv_list(o, f"D{row + 1}:D{row + 5}", ranges["bloom"])
     row += 7
     o.cell(row, 2, "Assessment plan").font = SEC
     o.cell(row + 1, 2, "Major assessments: projects, presentations, real-world tasks, quizzes, reflections, discussions.").font = NOTE
@@ -247,6 +260,9 @@ def build(modules, platform, out):
         dv_list(ws, f"{L('Type of activity')}{FIRST}:{L('Type of activity')}{last}", ranges["type"])
         dv_list(ws, f"{L('Merrill' + chr(39) + 's principle')}{FIRST}:{L('Merrill' + chr(39) + 's principle')}{last}", ranges["merrill"])
         dv_list(ws, f"{L('Status')}{FIRST}:{L('Status')}{last}", ranges["status"])
+        dv_list(ws, f"{L('Bloom level')}{FIRST}:{L('Bloom level')}{last}", ranges["bloom"])
+        ws.cell(10, 5, "Bloom level").font = Font(bold=True)
+        dv_list(ws, "E11:E14", ranges["bloom"])
         dv_list(ws, f"{L('Your decision')}{FIRST}:{L('Your decision')}{last}", ranges["decision"])
         t = last + 1
         ws.cell(t, 3, "Total learner effort (mins)").font = Font(bold=True)
@@ -316,6 +332,7 @@ def build(modules, platform, out):
         return first + len(names) + 1
 
     nxt = split("Time by type of activity", ACTIVITY_TYPES, TYP, tot + 3)
+    nxt = split("Time by Bloom level", BLOOM, letter(COL["Bloom level"]), nxt + 1)
     nxt = split("Time by Merrill principle", MERRILL, MER, nxt + 1)
     split("Time by modality", mods, MODC, nxt + 1)
     for col, w in zip("BCDEFGH", [30, 30, 10, 14, 12, 12, 12]):
