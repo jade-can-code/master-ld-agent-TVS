@@ -13,3 +13,9 @@ session*.json
 *.key
 __pycache__/
 briefings/*.mp3.tmp
+
+# A user's own course work stays local (or in their own private repo), never in this public skeleton
+project/*
+!project/README.md
+*.xlsx
+!templates/*.xlsx
