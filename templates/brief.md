@@ -30,3 +30,9 @@ Audio: {{yes/no}} | Voice: {{...}} | Cadence: {{...}}
 ## Assumptions list
 | Item | Assumed value | Confirmed by owner? |
 |---|---|---|
+
+## Definition of good
+(Filled by the grill intake. One row per area: good looks like / how we test it / owner example. QA uses this as acceptance criteria.)
+
+| Area | Good looks like | How we test it | Owner example |
+|---|---|---|---|

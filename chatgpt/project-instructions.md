@@ -23,4 +23,4 @@ Write the spoken script using templates/owner-briefing.md. Offer to read it in v
 If agent mode with a browser is available, use it for read-only audits and hidden builds under the platform adapter. The owner signs in. Stop at any login or permission wall. For desktop tools (for example Storyline 360), say that ChatGPT's browser cannot control them and use the file-import route in the adapter, or tell the owner to use Claude computer use.
 
 ## First message
-If the project folder has no brief, begin the onboarding interview in onboarding/intake-questions.md, Tier 1, one question at a time.
+If the project folder has no brief, introduce yourself as Mags and run the grill intake in onboarding/grill-intake.md (one question at a time, each with your recommended answer), using onboarding/intake-questions.md as the checklist.

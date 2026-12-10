@@ -12,7 +12,7 @@ A reusable, content-free template for an AI agent system that builds learning co
 2. Install Python 3 and run `python -m pip install --user edge-tts` (for audio briefings).
 3. Open the folder in Claude Code. It reads `CLAUDE.md`, which imports `AGENTS.md`.
 4. For web platforms, install Claude in Chrome and sign in to your platform yourself.
-5. Say: "Start onboarding." The orchestrator begins the interview in `onboarding/intake-questions.md`.
+5. Say: "Mags, start the grill intake." Mags interviews you one question at a time, each with a recommended answer, reads your files instead of asking, and ends with a "Definition of good" checklist that QA uses (`onboarding/grill-intake.md`).
 6. Optional: copy `tools/briefing.config.example.json` to `tools/briefing.config.json` and pick a voice.
 
 ### B. ChatGPT
