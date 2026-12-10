@@ -73,3 +73,6 @@ After each milestone and at each gate, the briefer writes a short spoken script 
 - Rules and roles: this repo. Course work: `project/` (or a separate private repo, recommended). See `project/README.md`.
 - Cost: follow `docs/cost-guide.md` by default (model choice, limited re-checks, short hand-backs). Video: `docs/video-toolkit.md`. Worked example: `examples/mini-course/`.
 - Rubrics: `rubrics/`. Templates: `templates/`. Platform adapters: `adapters/platforms/`. Tools: `tools/`.
+
+## Blueprint format
+All course blueprints use the house Excel format: `docs/blueprint-format.md`, with a blank copy at `templates/blueprint-template.xlsx` (built by `tools/make_blueprint_template.py`). The owner approves rows in its 'Your decision' column before anything is built.

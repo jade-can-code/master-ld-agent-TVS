@@ -134,3 +134,5 @@ This is the full path from first conversation to a real pilot. Phases 6 to 11 re
 - Simulated learners are not validation.
 - After each phase, update progress and the task queue, then brief the owner.
 - Resuming: read progress and the task queue at session start, continue at the first unfinished task.
+
+> Blueprint phase: use the house Excel format in `docs/blueprint-format.md` (`tools/make_blueprint_template.py`).
