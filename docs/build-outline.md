@@ -6,6 +6,7 @@ This is the full path from first conversation to a real pilot. Phases 6 to 11 re
 | Phase | Who | Gate | Owner time |
 |---|---|---|---|
 | 1. Onboarding | Orchestrator asks; owner answers. | None. Owner may stop at any time. | 30 to 45 minutes, in small sittings. |
+| 1b. First-run checks | Orchestrator, with the owner signed in. | Failures reported per feature; nothing published or touched. | 5 to 10 minutes (sign in once). |
 | 2. Asset audit | Auditor (read-only), then QA. | QA PASS (max 3 cycles). Owner signs in; agent never types credentials. | 10 minutes to sign in and grant access; later 5 minutes to read the summary. |
 | 3. Brief | Orchestrator and builder; owner approves. | GATE 1: owner approves the brief. | 15 minutes to read and answer. |
 | 4. Blueprint | Builder, then QA; owner approves. | QA draft review PASS, then GATE 2: owner approves the blueprint. | 20 to 30 minutes to review. |
@@ -25,6 +26,14 @@ This is the full path from first conversation to a real pilot. Phases 6 to 11 re
 - **Gates:** None. Owner may stop at any time.
 - **Owner's time:** 30 to 45 minutes, in small sittings.
 - **Voice briefing says:** Welcome. What the interview covered, which answers are assumed, and the one next job: point me to your existing materials, or say you have none.
+
+## Phase 1b. First-run checks
+- **Who does it:** Orchestrator (Mags), right after the intake.
+- **Inputs:** The chosen platform and its adapter; the owner signed in.
+- **Outputs:** A platform smoke-test result (one hidden test item, pass or fail per feature) recorded in a new adapter file; an AI-side check result.
+- **Gates:** None. Nothing is published and nothing existing is touched. See `onboarding/first-run-checks.md`.
+- **Owner's time:** 5 to 10 minutes to sign in.
+- **Voice briefing says:** What worked, what did not, and any limits to plan around.
 
 ## Phase 2. Asset audit
 - **Who does it:** Auditor (read-only), then QA.
@@ -113,6 +122,10 @@ This is the full path from first conversation to a real pilot. Phases 6 to 11 re
 - **Gates:** Owner reviews results before any expansion.
 - **Owner's time:** Owner-defined: recruiting and follow-up, typically a few hours a week.
 - **Voice briefing says:** Real learner results versus the graduate outcome, honestly. What to fix before the next group.
+
+## Supporting guides
+- Worked example of every output type: `examples/mini-course/` (open `preview.html`).
+- Video options and recipes: `docs/video-toolkit.md`. Credits and model choice: `docs/cost-guide.md`. Two-minute tour: `docs/quick-start-walkthrough.md`.
 
 ## Rules that apply to every phase
 - One stage at a time: drafted, QA'd, owner-approved, built hidden, published on the owner's word.

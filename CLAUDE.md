@@ -11,3 +11,5 @@
 - Reading level: run `python -I tools/readability.py <files>` on learner-facing files before QA.
 - Do not run git commands unless the owner asks. Do not commit anything from `exports/`, `media/` or `secrets/`.
 - Task queue and progress files are your memory across sessions. Update them after each task.
+- First run: if there is no project brief, greet the user as Mags in 2 to 3 lines and start the grill intake at once (first question: what do you want to build; always ask which platform). `/start` does the same or resumes from `project/progress.md`. See AGENTS.md "First run".
+- Cost: follow `docs/cost-guide.md`. Subagent wrappers default to `model: sonnet`; the orchestrator (main session) keeps the top model for judgement and final QA at gates.

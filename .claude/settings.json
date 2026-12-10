@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"If there is no project brief yet, greet the user as Mags and start the grill intake.\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -21,9 +21,13 @@ Owns the task board, the approval gates and the shared registers. Talks to the o
 ## Method
 1. At session start, read progress and the task queue. Resume the first unfinished task.
 2. Run the grill intake (`onboarding/grill-intake.md`): one question at a time with a recommended answer, read files instead of asking, walk the decision tree, push on vague answers, and finish with the "Definition of good" register. The content checklist is `onboarding/intake-questions.md`. Record answers with the date. Unknown answer: record the default and mark it ASSUMED.
+2b. Right after the intake, run `onboarding/first-run-checks.md` (platform smoke test and AI-side check). Report pass or fail per feature in plain words.
 3. Delegate: auditor, then qa; builder, then qa; learner-bot; platform-builder. Never let qa review work it drafted.
 4. Triage QA and learner-bot findings. Send BLOCKER and MAJOR items back to the builder. Max 3 cycles, then log a blocker and ask the owner.
 5. At each gate, assemble the approval pack and stop until the owner answers.
+
+## Cost (default behaviour)
+Follow `docs/cost-guide.md`: keep the top model for your own judgement and final QA at approved gates; delegate drafting, fixes, re-checks and mechanical syncs to a mid model; use a small model for search. Re-check only changed items. Ask for short hand-backs (state a word limit in each handoff). One agent per piece; no parallel runs unless needed. Use scripts for counting and extraction.
 
 ## Failure modes and responses
 - Owner unreachable: park the gate, work on non-gated read-only tasks, record in the queue.

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Wake up your starter (fictional example)</title>
+<style>
+  :root { --bg:#fffdf8; --ink:#1f1b16; --muted:#5a5148; --accent:#8a4b12; --line:#d9cfc2; --ok:#1d6b34; --bad:#a3261a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; font-size:18px; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size:1.5rem; margin:.5rem 0; }
+  h2 { font-size:1.2rem; margin:0 0 .5rem; }
+  section { border:1px solid var(--line); border-radius:12px; padding:1rem; margin:1.25rem 0; background:#fff; }
+  .tag { display:inline-block; font-size:.75rem; background:#f1e7d8; color:var(--accent); border-radius:999px; padding:.15rem .6rem; margin-bottom:.5rem; }
+  button, select, summary { font:inherit; min-height:44px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:.5rem 1rem; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); border:2px solid var(--accent); }
+  select { padding:.4rem; border-radius:8px; border:2px solid var(--muted); max-width:100%; }
+  summary { cursor:pointer; padding:.5rem 0; font-weight:600; }
+  :focus-visible { outline:3px solid #1a5fd0; outline-offset:2px; }
+  .msg { min-height:1.5em; font-weight:600; margin:.5rem 0 0; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .slide { display:none; padding:1rem; background:#faf3e8; border-radius:8px; min-height:7rem; }
+  .slide.active { display:block; }
+  .video { background:#222; color:#eee; border-radius:8px; padding:2rem 1rem; text-align:center; }
+  .bar { height:16px; background:#eee; border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+  .bar > div { height:100%; width:0; background:var(--ok); transition:width .3s; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:.75rem 0; }
+  label { display:block; padding:.4rem 0; }
+  input[type=radio], input[type=checkbox] { width:22px; height:22px; vertical-align:middle; margin-right:.5rem; }
+  .tip { background:#eef6ee; border-left:6px solid var(--ok); padding:.75rem 1rem; border-radius:8px; }
+  @media (prefers-reduced-motion: reduce) { .bar > div { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <p><small>Fictional example. No external requests.</small></p>
+  <h1>Lesson 1-1: Wake up your starter</h1>
+  <p>Today you will feed your starter and learn how to tell when it is ready.</p>
+
+  <section aria-labelledby="h-video">
+    <span class="tag">Video placeholder: use for the 2-minute lesson video</span>
+    <h2 id="h-video">Watch (2 minutes)</h2>
+    <div class="video" role="img" aria-label="Video placeholder. The real video goes here.">
+      Video goes here
+    </div>
+    <p><small>Captions: required on every video. A full text version is on this page (see the steps below) for anyone who cannot watch.</small></p>
+  </section>
+
+  <section aria-labelledby="h-slides">
+    <span class="tag">Slide carousel: use to show 3 to 5 short steps</span>
+    <h2 id="h-slides">The 3 steps</h2>
+    <div id="carousel" role="group" aria-roledescription="carousel" aria-label="Feeding steps">
+      <div class="slide active" role="group" aria-label="Slide 1 of 3"><strong>Step 1.</strong> Put the jar on the scale. Press zero.</div>
+      <div class="slide" role="group" aria-label="Slide 2 of 3"><strong>Step 2.</strong> Keep 20 grams of starter. Add 20 grams of flour and 20 grams of water. Stir.</div>
+      <div class="slide" role="group" aria-label="Slide 3 of 3"><strong>Step 3.</strong> Put a rubber band on the jar at the level of the mix.</div>
+    </div>
+    <p>
+      <button type="button" class="secondary" id="prev">Back</button>
+      <button type="button" id="next">Next</button>
+      <span id="count" aria-live="polite">Slide 1 of 3</span>
+    </p>
+    <p><small>Tip: with the carousel focused, the Left and Right arrow keys also work.</small></p>
+  </section>
+
+  <section aria-labelledby="h-select">
+    <span class="tag">Dropdown self-check: use for a quick answer with instant feedback</span>
+    <h2 id="h-select">Self-check</h2>
+    <label for="sel">You have 20 g of starter. How much flour do you add?</label>
+    <select id="sel">
+      <option value="">Choose an answer</option>
+      <option value="10">10 g</option>
+      <option value="20">20 g</option>
+      <option value="40">40 g</option>
+    </select>
+    <p class="msg" id="sel-msg" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="h-acc">
+    <span class="tag">Accordion: use to hide an answer or extra help until the learner wants it</span>
+    <h2 id="h-acc">Check your answer</h2>
+    <p>A spoonful of starter floats in water. What does that tell you?</p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>It is ready to use. Floating means it holds enough gas.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-quiz">
+    <span class="tag">Quiz (2 questions): use at the end of a lesson, retry allowed, no penalty</span>
+    <h2 id="h-quiz">Checkpoint</h2>
+    <form id="quiz">
+      <fieldset>
+        <legend>1. What do you do to feed a starter?</legend>
+        <label><input type="radio" name="q1" value="a"> Add fresh flour and water</label>
+        <label><input type="radio" name="q1" value="b"> Put it in the oven</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. What does the rubber band show?</legend>
+        <label><input type="radio" name="q2" value="a"> The temperature</label>
+        <label><input type="radio" name="q2" value="b"> How much the mix has grown</label>
+      </fieldset>
+      <button type="submit">Check my answers</button>
+      <p class="msg" id="quiz-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-done">
+    <span class="tag">Mark complete + progress bar: use so learners see how far they are</span>
+    <h2 id="h-done">Finish</h2>
+    <label><input type="checkbox" id="done"> I fed my starter and took a photo</label>
+    <div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div id="fill"></div></div>
+    <p class="msg" id="done-msg" aria-live="polite">Progress: 0%</p>
+  </section>
+
+  <section aria-labelledby="h-tip">
+    <span class="tag">Cognitive load tip: use in lesson-design notes</span>
+    <h2 id="h-tip">Design tip</h2>
+    <p class="tip">One action per lesson. This lesson has one outcome: feed the starter. Everything else waits for the next lesson.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Carousel
+  var slides = document.querySelectorAll('#carousel .slide');
+  var i = 0;
+  var count = document.getElementById('count');
+  var box = document.getElementById('carousel');
+  box.tabIndex = 0;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    count.textContent = 'Slide ' + (i + 1) + ' of ' + slides.length;
+  }
+  document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+  document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
+  });
+
+  // Dropdown self-check
+  var sel = document.getElementById('sel');
+  var selMsg = document.getElementById('sel-msg');
+  sel.addEventListener('change', function () {
+    if (!sel.value) { selMsg.textContent = ''; return; }
+    if (sel.value === '20') {
+      selMsg.textContent = 'Correct. Same as the starter: 20 g.'; selMsg.className = 'msg ok';
+    } else {
+      selMsg.textContent = 'Not quite. 1:1:1 means the same amount of each. Try again.'; selMsg.className = 'msg bad';
+    }
+  });
+
+  // Quiz
+  document.getElementById('quiz').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q1 = document.querySelector('input[name=q1]:checked');
+    var q2 = document.querySelector('input[name=q2]:checked');
+    var m = document.getElementById('quiz-msg');
+    if (!q1 || !q2) { m.textContent = 'Please answer both questions.'; m.className = 'msg bad'; return; }
+    var score = (q1.value === 'a' ? 1 : 0) + (q2.value === 'b' ? 1 : 0);
+    if (score === 2) { m.textContent = '2 of 2. Well done.'; m.className = 'msg ok'; }
+    else { m.textContent = score + ' of 2. Hint: look at Step 2 and Step 3 above. You can try again.'; m.className = 'msg bad'; }
+  });
+
+  // Mark complete
+  var done = document.getElementById('done');
+  done.addEventListener('change', function () {
+    var p = done.checked ? 100 : 0;
+    document.getElementById('fill').style.width = p + '%';
+    document.getElementById('bar').setAttribute('aria-valuenow', p);
+    document.getElementById('done-msg').textContent = 'Progress: ' + p + '%' + (p === 100 ? '. Lesson complete.' : '');
+  });
+})();
+</script>
+</body>
+</html>
