@@ -3,8 +3,9 @@
 Tabs: How to use, Outline, M0..Mn (one per module), Non-Module Items,
 Course Summary, Media Summary, KEY, Materials for Copyright.
 
-Every planning row has 'Platform build' (what gets built where, e.g. which
-widget) plus 'Your decision' (Approve / Change / Question) and 'Your notes'
+Every planning row has 'Interaction' (which engaging element, its job, and
+where it sits: 1-2 light ones per lesson), 'Platform build' (what gets built
+where, e.g. which widget) plus 'Your decision' (Approve / Change / Question) and 'Your notes'
 for the owner approval gate. Dropdowns read their options from the KEY tab,
 so a team can add options there.
 
@@ -73,7 +74,8 @@ DECISIONS = ["Approve", "Change", "Question"]
 
 MOD_COLS = [
     ("Unit", 8), ("Subsection / Unit title", 26), ("Short description of content", 42),
-    ("Suggested instructional modality", 22), ("Graded?", 8), ("New media Y/N", 8),
+    ("Suggested instructional modality", 22),
+    ("Interaction (element, job, where)", 34), ("Graded?", 8), ("New media Y/N", 8),
     ("Learner effort (mins)", 9), ("Media duration (mins)", 9), ("Type of activity", 22),
     ("Module outcome", 10), ("Merrill's principle", 18), ("Authoring documents", 22),
     ("Additional resources", 22), ("Status", 18), ("Who's responsible", 14), ("Due date", 11),
@@ -156,6 +158,7 @@ def build(modules, platform, out):
         ("", None),
         ("Good practice", SEC),
         ("One practical outcome per lesson. Small pages. Mix content with practice. Keep media short. Every item links to a module outcome.", None),
+        ("Interaction: 1-2 light interactions per lesson (accordion, tabs, flip cards, hotspot image, drag-and-drop sort, scenario, quiz, progress/badges), each with a job tied to the lesson outcome. At most one new type per lesson. Phone-friendly, with a plain-text fallback.", None),
     ]
     for i, (t, f) in enumerate(lines, start=2):
         c = how.cell(i, 2, t)

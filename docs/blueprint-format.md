@@ -21,7 +21,7 @@ Blank copy: `templates/blueprint-template.xlsx`.
 | Materials for Copyright | Third-party materials and paid tools, with licence or permission. |
 
 ## Module row columns
-Unit | Subsection / unit title | Short description | Suggested instructional modality | Graded? | New media Y/N | Learner effort (mins) | Media duration (mins) | Type of activity | Module outcome | Merrill's principle | Authoring documents | Additional resources | Status | Who's responsible | Due date | **Platform build (what goes where)** | **Your decision** | **Your notes**
+Unit | Subsection / unit title | Short description | Suggested instructional modality | **Interaction (element, job, where)** | Graded? | New media Y/N | Learner effort (mins) | Media duration (mins) | Type of activity | Module outcome | Merrill's principle | Authoring documents | Additional resources | Status | Who's responsible | Due date | **Platform build (what goes where)** | **Your decision** | **Your notes**
 
 - **Type of activity:** Content Delivery, Interactivity - Ungraded Practice, Assessment - Summative (graded), Live Session.
 - **Merrill's First Principles:** Task/Problem-Centered, Activation, Demonstration, Application, Integration.
@@ -30,8 +30,9 @@ Unit | Subsection / unit title | Short description | Suggested instructional mod
 
 ## Rules Mags follows
 1. **Fill the blueprint from the brief and the "Definition of good".** Every row has a module outcome, and every module outcome maps to a course outcome.
-2. **"Platform build" says exactly what gets built where:** the page, widget or block, where the video, quiz or interactive goes, and any custom code. The owner sees this before any build.
-3. **Cognitive load:** one practical outcome per lesson, small pages, practice after content, and short media. Course Summary should show real practice time, not only content.
-4. **Approval gate:** the owner marks rows Approve, Change or Question. Only Approve rows are built, as hidden or draft items. Build one module, or part of one, at a time. Publish only on the owner's word.
-5. **Status** is updated as items move, so the summaries show progress.
-6. **Rebuilding the file must keep the owner's decisions and notes.** Save a backup first.
+2. **"Interaction"** names 1-2 light, purposeful elements per lesson (accordion, tabs, flip cards, hotspot image, drag-and-drop sort with a tap fallback, choose-your-reply scenario, quiz, progress/badges), each with its job and place on the page. At most one new type per lesson; phone-friendly; plain-text fallback; custom-code elements tested on a hidden page first. No decoration-only interactions.
+3. **"Platform build" says exactly what gets built where:** the page, widget or block, where the video, quiz or interactive goes, and any custom code. The owner sees this before any build.
+4. **Cognitive load:** one practical outcome per lesson, small pages, practice after content, and short media. Course Summary should show real practice time, not only content.
+5. **Approval gate:** the owner marks rows Approve, Change or Question. Only Approve rows are built, as hidden or draft items. Build one module, or part of one, at a time. Publish only on the owner's word.
+6. **Status** is updated as items move, so the summaries show progress.
+7. **Rebuilding the file must keep the owner's decisions and notes.** Save a backup first.
