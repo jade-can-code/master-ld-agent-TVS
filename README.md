@@ -83,3 +83,9 @@ Voice: `--voice`, or env var `BRIEFING_VOICE`, or `tools/briefing.config.json`. 
 
 ## Safety summary
 Read-only until the plan is approved. Then hidden or draft only. Never delete. Publish only on your word. No credentials in the repo. You sign in yourself.
+
+## Licence and credit
+MIT licence (see `LICENSE`): free to use, change and share, including for paid work, as long as you keep the copyright notice and credit **jade-can-code**.
+
+## Feedback and problems
+Open an issue on this repo's **Issues** tab: say what you tried, which AI (Claude or ChatGPT) and which platform, and what happened. Never paste passwords, API keys or learner data into an issue.
