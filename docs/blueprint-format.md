@@ -20,6 +20,9 @@ Blank copy: `templates/blueprint-template.xlsx`.
 | KEY | The dropdown options and what each means. Add options here. |
 | Materials for Copyright | Third-party materials and paid tools, with licence or permission. |
 
+## Lean view
+Module tabs open showing 8 columns: unit, title, what the learner does, interaction, Bloom level, minutes, your decision and your notes. All other columns are kept but folded (Excel column groups); click the + above the columns to open them. The owner reviews lean; the builder uses the detail.
+
 ## Module row columns
 Unit | Subsection / unit title | Short description | Suggested instructional modality | **Interaction (element, job, where)** | Graded? | New media Y/N | Learner effort (mins) | Media duration (mins) | Type of activity | Module outcome | **Bloom level** | Merrill's principle | Authoring documents | Additional resources | Status | Who's responsible | Due date | **Platform build (what goes where)** | **Your decision** | **Your notes**
 

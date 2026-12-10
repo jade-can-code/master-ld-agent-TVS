@@ -90,6 +90,22 @@ MOD_COLS = [
     ("Platform build (what goes where)", 34), ("Your decision", 12), ("Your notes", 34),
 ]
 COL = {name: i + 2 for i, (name, _) in enumerate(MOD_COLS)}   # column B onward
+# Lean view: these columns show by default; the rest are folded (click + above the columns to open).
+LEAN = {"Unit", "Subsection / Unit title", "Short description of content", "Interaction (element, job, where)",
+        "Bloom level", "Learner effort (mins)", "Your decision", "Your notes"}
+
+
+def fold_detail(ws):
+    """Group and hide each run of non-lean columns so the sheet opens lean."""
+    run = []
+    for name, _ in MOD_COLS + [("_end", 0)]:
+        if name != "_end" and name not in LEAN:
+            run.append(COL[name])
+            continue
+        if run:
+            ws.column_dimensions.group(letter(run[0]), letter(run[-1]), hidden=True, outline_level=1)
+            run = []
+    ws.sheet_properties.outlinePr.summaryRight = False
 
 
 def letter(n):
@@ -165,6 +181,7 @@ def build(modules, platform, out):
         ("5. Build in small pieces: one module (or part) at a time. Review, fix, then the owner says 'publish'.", None),
         ("6. Course Summary and Media Summary add up minutes, formats and media status across modules automatically.", None),
         ("7. KEY holds the dropdown options. Add new options there.", None),
+        ("8. Lean view: module tabs open with 8 columns (unit, title, what the learner does, interaction, Bloom level, minutes, your decision, your notes). Detail columns are folded: click the + above the columns to open them.", None),
         ("", None),
         ("Good practice", SEC),
         ("One practical outcome per lesson. Small pages. Mix content with practice. Keep media short. Every item links to a module outcome.", None),
@@ -270,6 +287,7 @@ def build(modules, platform, out):
         ws.cell(t, COL["Learner effort (mins)"], f"=SUM({e}{FIRST}:{e}{last})").font = Font(bold=True)
         ws.cell(t, COL["Media duration (mins)"], f"=SUM({md}{FIRST}:{md}{last})").font = Font(bold=True)
         ws.freeze_panes = "D20"
+        fold_detail(ws)
 
     # ---------- Non-Module Items ----------
     nm = wb.create_sheet("Non-Module Items")
